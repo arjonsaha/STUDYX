@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="STUDYX is an interactive smart study space for organising subjects, homework, revision and progress.">
+<title>STUDYX — Your Smart Study Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#0b1120;--panel:#111b2d;--panel2:#17243a;--line:#26364f;--text:#edf4ff;--muted:#9aabc3;--green:#8cf06b;--green2:#c0ff9e;--blue:#80b9ff;--yellow:#ffd479;--red:#ff8e9b;--radius:18px;--scale:1}
+*{box-sizing:border-box}html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#18304a 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0d1626;padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),#3bc7a0);color:#102018;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;box-shadow:0 8px 24px #80ef6b33}.brand-name{font:700 20px 'Space Grotesk';letter-spacing:1px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.8px;color:#71839d;padding:10px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aebdd1;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:600;transition:.2s}.nav button:hover,.nav button.active{background:#1a2b40;color:var(--green)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:14px 10px;color:var(--muted);font-size:12px;line-height:1.6}.status-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green)}
+main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700;text-transform:uppercase}.page-title{font:700 clamp(26px,3vw,36px) 'Space Grotesk';margin:7px 0 4px}.subhead{color:var(--muted);font-size:14px}.top-actions{display:flex;gap:10px;align-items:center}.role-select,.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px}.icon-btn{width:42px;height:42px}.view{display:none;animation:fade .25s ease}.view.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}.card{background:linear-gradient(145deg,#142137,#101a2b);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.stat-card{position:relative;overflow:hidden}.stat-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-35px;background:#8cf06b0b}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-value{font:700 30px 'Space Grotesk';margin:10px 0 3px}.stat-note{font-size:11px;color:var(--muted)}.green{color:var(--green)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}.red{color:var(--red)}.two-col{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2,.card h2{font:700 17px 'Space Grotesk';margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.btn{border:0;border-radius:11px;background:var(--green);color:#102016;font-weight:700;padding:10px 15px;transition:.18s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#20344c;color:var(--text);border:1px solid #344963}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.small{font-size:12px;padding:7px 10px}.btn.danger{background:#3a202d;color:#ffb5bf;border:1px solid #693344}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.subject-card{padding:17px;cursor:pointer;transition:.2s}.subject-card:hover{border-color:#6aa85c;transform:translateY(-2px)}.subject-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#8cf06b18}.subject-card h3{font:700 16px 'Space Grotesk';margin:14px 0 4px}.subject-card p{font-size:12px;color:var(--muted);margin:0}.progress{height:7px;border-radius:10px;background:#25364d;overflow:hidden;margin:13px 0 7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),#43cba0);border-radius:10px}.tiny-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:12px;background:#111e31;border:1px solid #23344c;border-radius:13px}.task input{accent-color:var(--green);width:17px;height:17px}.task-main{flex:1;min-width:0}.task-title{font-weight:600;font-size:13px}.task.done .task-title{text-decoration:line-through;color:#71839b}.task-meta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#20334a;color:#b8cbe2;white-space:nowrap}.tag.overdue{background:#472734;color:#ffabb7}.tag.soon{background:#473b24;color:#ffdb91}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #354963;border-radius:13px}.activity{display:grid;gap:13px}.activity-row{display:flex;gap:11px;align-items:flex-start;font-size:12px;color:var(--muted)}.activity-icon{width:30px;height:30px;border-radius:10px;background:#20364b;display:grid;place-items:center;flex-shrink:0}.activity strong{color:var(--text);display:block;margin-bottom:3px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:#b8c7dc;font-weight:600}.field input,.field select,.field textarea,.search-input{width:100%;background:#0d1727;border:1px solid #31435d;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #8cf06b18}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar>*{flex:1;min-width:150px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:11px;border-bottom:1px solid var(--line)}td{padding:13px 11px;border-bottom:1px solid #223149}tr:last-child td{border-bottom:0}.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.note-card h3{font:600 15px 'Space Grotesk';margin:0 0 8px}.note-card p{font-size:12px;color:var(--muted);line-height:1.6;white-space:pre-wrap}.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;cursor:pointer;background:linear-gradient(135deg,#1d354a,#17243a);border:1px solid #38516c;border-radius:16px;padding:25px}.flashcard .hint{font-size:10px;color:var(--green);letter-spacing:1px;text-transform:uppercase}.flashcard .face{font:600 20px 'Space Grotesk';margin:14px 0}.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:#101d30;color:var(--text)}.quiz-option:hover{border-color:var(--green)}.quiz-option.correct{border-color:var(--green);background:#183322}.quiz-option.wrong{border-color:var(--red);background:#3b202d}.ai-box{background:linear-gradient(135deg,#142b35,#142238);border:1px solid #31534f}.ai-badge{font-size:10px;color:var(--green);border:1px solid #47744a;border-radius:20px;padding:5px 9px}.chat-log{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0d1727;border-radius:13px;border:1px solid var(--line);margin:14px 0}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.55;white-space:pre-wrap}.bubble.bot{background:#1b3042;align-self:flex-start}.bubble.user{background:#25402b;align-self:flex-end}.chat-compose{display:flex;gap:8px}.chat-compose input{flex:1;min-width:0;background:#0d1727;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px}.chart-area{height:220px;position:relative}.chart-area canvas{width:100%;height:100%}.grade-big{font:700 32px 'Space Grotesk';color:var(--green)}.focus-clock{font:700 clamp(48px,8vw,76px) 'Space Grotesk';text-align:center;letter-spacing:3px;margin:25px 0}.focus-ring{width:min(300px,75vw);aspect-ratio:1;border:8px solid #2b4255;border-top-color:var(--green);border-radius:50%;margin:20px auto;display:grid;place-items:center}.focus-inner{text-align:center}.focus-label{color:var(--muted);font-size:12px;letter-spacing:2px}.focus-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.notice{border:1px solid #52623b;background:#27321f;color:#d6efbd;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}.muted{color:var(--muted)}.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.switch-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.switch-row:last-child{border:0}.switch-row input{accent-color:var(--green);width:18px;height:18px}.footer-note{margin-top:24px;color:#71839b;font-size:11px;line-height:1.6}.toast{position:fixed;bottom:22px;right:22px;background:#d8ffd0;color:#102016;padding:12px 17px;border-radius:12px;font-weight:700;font-size:12px;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:none}.modal-backdrop{position:fixed;inset:0;background:#030812bb;display:none;place-items:center;padding:20px;z-index:15}.modal-backdrop.open{display:grid}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#142137;border:1px solid #3b506b;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font:700 19px 'Space Grotesk';margin:0}.modal-close{background:none;border:0;color:var(--muted);font-size:23px}.mobile-menu{display:none}
+body.high-contrast{--bg:#000;--panel:#050505;--panel2:#111;--line:#fff;--text:#fff;--muted:#e5e5e5}body.large-text{--scale:1.15}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:248px;transition:.25s;box-shadow:15px 0 45px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-grid}.two-col{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.learning-grid,.settings-grid{grid-template-columns:1fr}main{padding-top:20px}.form-row{grid-template-columns:1fr}}
+@media(max-width:480px){.stats{gap:9px}.card{padding:15px}.stat-value{font-size:25px}.subject-grid{grid-template-columns:1fr}.topbar{gap:8px}.role-select{max-width:120px}.page-title{font-size:25px}}
+
+/* STUDYX visual refresh */
+:root{--bg:#080d19;--panel:#111a2b;--panel2:#17243a;--line:#293b55;--text:#f3f7ff;--muted:#a7b6cc;--green:#a6f078;--green2:#d1ffad;--blue:#8dc8ff;--yellow:#ffd98b;--radius:20px}
+body{background:radial-gradient(ellipse at 78% -12%,#284e65 0,transparent 34%),radial-gradient(ellipse at 4% 30%,#24304f 0,transparent 30%),#080d19;letter-spacing:.005em}
+.sidebar{background:rgba(9,16,30,.94);border-right:1px solid #293b55;backdrop-filter:blur(18px);padding-top:30px}
+.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#d2ff9e,#55d6b1);box-shadow:0 10px 32px #8cf06b38}
+.brand-name{font-size:22px;letter-spacing:1.7px}.brand-sub{letter-spacing:2.3px}
+.nav button{padding:13px 14px;border:1px solid transparent}.nav button.active{background:linear-gradient(100deg,#243c43,#1a3040);border-color:#42644e;box-shadow:inset 3px 0 #a6f078;color:#d7ffc0}.nav button:hover{background:#1b2b41}
+main{padding-top:36px}.topbar{margin-bottom:32px}.page-title{font-size:clamp(29px,3.4vw,43px);letter-spacing:-1.3px}.eyebrow{letter-spacing:2.4px}
+.card{background:linear-gradient(145deg,rgba(24,39,62,.96),rgba(14,24,41,.98));border-color:#2b405d;box-shadow:0 12px 35px #02071226;transition:border-color .2s,transform .2s,box-shadow .2s}.card:hover{border-color:#405c78}.stat-card{min-height:136px}.stat-value{font-size:35px}.btn{background:linear-gradient(135deg,#caff9c,#86e9a6);box-shadow:0 7px 18px #8cf06b20}.btn.secondary{background:#223953;box-shadow:none}.btn.ghost{box-shadow:none}.subject-card{background:linear-gradient(145deg,#1a2c42,#142238)}
+.ai-box{background:radial-gradient(circle at 100% 0%,#254b4b 0,transparent 44%),linear-gradient(140deg,#142d36,#142238);border-color:#3c655f}.ai-badge{background:#1d3d35}.tag{border:1px solid #344a65}.task{background:#14243a;border-color:#2b405a}.chat-log{background:#0a1424}.bubble.bot{background:#20384b}.bubble.user{background:#284934}
+input,select,textarea{accent-color:#a6f078}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #baff8b;outline-offset:3px}
+.hero-panel{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);border:1px solid #42634f;border-radius:26px;background:radial-gradient(circle at 85% 20%,#456a5b88 0,transparent 32%),linear-gradient(120deg,#1d3b3b,#172b43 60%,#202c4a);box-shadow:0 22px 55px #02071255;margin-bottom:20px}.hero-panel:after{content:'✳';position:absolute;right:5%;top:0;font-size:clamp(100px,17vw,210px);line-height:1;color:#d8ffbd12;transform:rotate(-12deg);pointer-events:none}.hero-kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #83ad7b88;border-radius:30px;padding:7px 11px;color:#d5ffbf;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero-panel h2{position:relative;z-index:1;font:700 clamp(29px,4.6vw,52px)/1.06 'Space Grotesk';letter-spacing:-1.7px;max-width:690px;margin:18px 0 12px}.hero-panel p{position:relative;z-index:1;max-width:620px;color:#c2d4e4;line-height:1.7;font-size:14px}.hero-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-actions .btn{padding:12px 17px}.hero-foot{position:relative;z-index:1;display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#b8c9d9;font-size:11px}.hero-foot span{display:flex;align-items:center;gap:7px}.hero-foot b{color:#d5ffbf}
+.judge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.judge-step{padding:18px;border:1px solid #304660;border-radius:17px;background:linear-gradient(145deg,#1b2e45,#121f33)}.judge-step .num{font:700 12px 'Space Grotesk';color:#baff91;letter-spacing:1.5px}.judge-step h3{font:700 15px 'Space Grotesk';margin:10px 0 7px}.judge-step p{font-size:12px;color:#aebed1;line-height:1.65;margin:0}.disclosure{border:1px solid #55724d;background:linear-gradient(130deg,#203629,#182a35);border-radius:18px;padding:20px;line-height:1.7}.disclosure h3{font:700 17px 'Space Grotesk';margin:0 0 9px;color:#d8ffc2}.disclosure p,.disclosure li{font-size:12px;color:#c5d6c6}.disclosure ul{padding-left:19px;margin:8px 0}.credit-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.credit-item{background:#111f31;border:1px solid #2b4059;border-radius:13px;padding:14px}.credit-item strong{display:block;font-size:12px;margin-bottom:5px}.credit-item span{font-size:11px;color:#aebed1;line-height:1.6;display:block}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill-row span{font-size:10px;color:#cde4d4;background:#1d3540;border:1px solid #355b59;border-radius:30px;padding:6px 10px}.judge-note{font-size:11px;color:#aebed1;line-height:1.7}.guide-banner{padding:16px 18px;border:1px solid #354d66;background:#13243a;border-radius:15px;margin:14px 0;font-size:12px;line-height:1.7;color:#c0d0e3}
+@media(max-width:900px){.judge-grid{grid-template-columns:1fr}.credit-list{grid-template-columns:1fr}.hero-panel:after{right:-2%;top:18%}}
+@media(max-width:680px){main{padding-top:20px}.hero-panel{border-radius:19px}.hero-panel h2{letter-spacing:-.8px}.hero-foot{gap:10px}.topbar{margin-bottom:20px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">STUDYX</div><div class="brand-sub">SMART STUDY SPACE</div></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">⌂</span>Overview</button>
+    <button data-view="subjects"><span class="ico">▦</span>My Subjects</button>
+    <button data-view="work"><span class="ico">✓</span>My Work</button>
+    <button data-view="learning"><span class="ico">▤</span>My Learning</button>
+    <button data-view="progress"><span class="ico">↗</span>My Progress</button>
+    <button data-view="grades"><span class="ico">％</span>Grade Tracker</button>
+    <button data-view="ai"><span class="ico">✳</span>AI Study Buddy</button>
+    <button data-view="focus"><span class="ico">◷</span>Focus Mode</button>
+    <button data-view="judges"><span class="ico">✦</span>Judge’s Guide</button>
+      <button data-view="team"><span class="ico">♧</span>Team & Credits</button>
+  </nav>
+  <div class="nav-label" style="margin-top:18px">PREFERENCES</div>
+  <nav class="nav"><button data-view="settings"><span class="ico">⚙</span>Settings & Access</button></nav>
+  <div class="side-bottom"><span class="status-dot"></span>All changes save on this device.<br><span id="saveStatus">Local demo workspace</span><br><a href="#" onclick="go('judges');return false" style="color:#baff91;text-decoration:none;display:inline-block;margin-top:9px">Read judge’s guide →</a></div>
+</aside>
+<main>
+<header class="topbar">
+  <div style="display:flex;gap:12px;align-items:flex-start">
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <div><div class="eyebrow" id="dateLine">YOUR STUDY SPACE</div><h1 class="page-title" id="pageTitle">Good evening, learner.</h1><div class="subhead" id="pageSub">A clear plan makes a better study day.</div></div>
+  </div>
+  <div class="top-actions"><select class="role-select" id="roleSelect" aria-label="Choose view"><option value="student">Student view</option><option value="teacher">Teacher view</option><option value="parent">Parent view</option></select><button class="icon-btn" id="quickAdd" title="Add a task">＋</button></div>
+</header>
+
+<section class="view active" id="view-dashboard">
+  <div class="hero-panel">
+    <div class="hero-kicker">✦ A smarter way to study · Interactive demo</div>
+    <h2>Make room for<br><span style="color:#caff9c">better learning.</span></h2>
+    <p>One calm workspace for subjects, deadlines, revision and progress. Start with the sample learner, explore the tools, then make the space your own.</p>
+    <div class="hero-actions"><button class="btn" data-go="work">Explore my tasks ↗</button><button class="btn secondary" data-go="judges">Start judge walkthrough</button></div>
+    <div class="hero-foot"><span>● <b>Level 1</b> Core study tools</span><span>● <b>Level 2</b> Saved progress</span><span>● <b>Level 3</b> Access & insights</span></div>
+  </div>
+  <div class="grid stats">
+    <div class="card stat-card"><div class="stat-label">TASKS COMPLETED</div><div class="stat-value green" id="statDone">0</div><div class="stat-note" id="statTaskNote">Keep your momentum going</div></div>
+    <div class="card stat-card"><div class="stat-label">TASKS TO DO</div><div class="stat-value" id="statTodo">0</div><div class="stat-note">Your next steps, all in one place</div></div>
+    <div class="card stat-card"><div class="stat-label">STUDY TIME</div><div class="stat-value blue" id="statTime">0m</div><div class="stat-note">Time recorded in Focus Mode</div></div>
+    <div class="card stat-card"><div class="stat-label">AVERAGE GRADE</div><div class="stat-value yellow" id="statGrade">—</div><div class="stat-note">From your grade tracker</div></div>
+  </div>
+  <div class="grid two-col">
+    <div class="card"><div class="section-head"><div><h2>My subjects</h2><p>Your learning, organised by subject.</p></div><button class="btn secondary small" data-go="subjects">View all →</button></div><div class="grid subject-grid" id="dashSubjects"></div></div>
+    <div class="card"><div class="section-head"><div><h2>Up next</h2><p>Tasks with the nearest deadlines.</p></div><button class="btn secondary small" data-go="work">All tasks →</button></div><div class="task-list" id="upNext"></div></div>
+  </div>
+  <div class="grid two-col" style="margin-top:16px">
+    <div class="card ai-box"><div class="section-head"><div><h2>✳ Your study buddy</h2><p>Get a next-step suggestion based on your work.</p></div><span class="ai-badge">RULE-BASED AI</span></div><div id="dailyTip" style="font-size:14px;line-height:1.7">Add a task or subject to get a useful study suggestion.</div><button class="btn small" style="margin-top:15px" data-go="ai">Open study buddy →</button></div>
+    <div class="card"><div class="section-head"><div><h2>Recent activity</h2><p>Your latest study actions.</p></div></div><div class="activity" id="activityList"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-subjects">
+  <div class="section-head"><div><h2>My Subjects</h2><p>Add and organise the subjects you are learning.</p></div><button class="btn" id="addSubjectBtn">＋ Add subject</button></div>
+  <div class="grid subject-grid" id="subjectGrid"></div>
+</section>
+
+<section class="view" id="view-work">
+  <div class="section-head"><div><h2>My Work</h2><p>Homework, tests and deadlines in one place.</p></div><button class="btn" id="addTaskBtn">＋ Add task</button></div>
+  <div class="toolbar"><input class="search-input" id="taskSearch" placeholder="Search tasks…" aria-label="Search tasks"><select class="search-input" id="taskFilter"><option value="all">All tasks</option><option value="todo">Not completed</option><option value="done">Completed</option></select><select class="search-input" id="taskSubjectFilter"><option value="all">All subjects</option></select></div>
+  <div class="card"><div class="task-list" id="taskList"></div></div>
+</section>
+
+<section class="view" id="view-learning">
+  <div class="section-head"><div><h2>My Learning</h2><p>Save notes, make flashcards and test what you know.</p></div><button class="btn" id="addNoteBtn">＋ Add learning material</button></div>
+  <div class="grid two-col">
+    <div class="card"><div class="section-head"><div><h2>Study notes</h2><p>Your personal revision library.</p></div></div><div class="grid learning-grid" id="notesGrid"></div></div>
+    <div class="card"><div class="section-head"><div><h2>Flashcard practice</h2><p>Tap a card to reveal the answer.</p></div></div><div id="flashArea"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn secondary small" id="prevFlash">← Previous</button><button class="btn secondary small" id="nextFlash">Next →</button></div><div class="muted" style="font-size:11px;margin-top:10px" id="flashCount"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>Quick quiz</h2><p>Generate practice questions from your saved notes.</p></div><button class="btn" id="makeQuiz">Generate quiz</button></div><div id="quizArea" class="muted" style="font-size:13px">Add notes, then generate a quiz to practise your understanding.</div></div>
+</section>
+
+<section class="view" id="view-progress">
+  <div class="section-head"><div><h2>My Progress</h2><p>See your habits and celebrate steady improvement.</p></div><span class="tag">LEVEL 2 + LEVEL 3</span></div>
+  <div class="grid stats">
+    <div class="card stat-card"><div class="stat-label">COMPLETION RATE</div><div class="stat-value green" id="completionRate">0%</div><div class="stat-note">Completed tasks ÷ all tasks</div></div>
+    <div class="card stat-card"><div class="stat-label">FOCUS SESSIONS</div><div class="stat-value blue" id="focusSessions">0</div><div class="stat-note">Finished focus sessions</div></div>
+    <div class="card stat-card"><div class="stat-label">QUIZ AVERAGE</div><div class="stat-value yellow" id="quizAverage">—</div><div class="stat-note">Scores from practice quizzes</div></div>
+    <div class="card stat-card"><div class="stat-label">STUDY MINUTES</div><div class="stat-value" id="studyMinutes">0</div><div class="stat-note">Total tracked focus time</div></div>
+  </div>
+  <div class="grid two-col">
+    <div class="card"><div class="section-head"><div><h2>Study activity</h2><p>Minutes logged by recent sessions.</p></div></div><div class="chart-area"><canvas id="studyChart" aria-label="Study time chart"></canvas></div></div>
+    <div class="card"><div class="section-head"><div><h2>Task completion</h2><p>How much of your work is finished.</p></div></div><div class="chart-area"><canvas id="taskChart" aria-label="Task completion chart"></canvas></div><div class="tiny-row"><span>Completed</span><strong id="chartDone">0</strong><span>Remaining</span><strong id="chartTodo">0</strong></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Progress by subject</h2><div id="subjectProgress" style="margin-top:16px"></div></div>
+</section>
+
+<section class="view" id="view-grades">
+  <div class="section-head"><div><h2>Grade Tracker</h2><p>Record your marks and estimate a future result.</p></div><button class="btn" id="addGradeBtn">＋ Add grade</button></div>
+  <div class="grid two-col">
+    <div class="card"><div class="section-head"><div><h2>Your grades</h2><p>Sample entries can be edited or removed.</p></div></div><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Assessment</th><th>Score</th><th>Action</th></tr></thead><tbody id="gradeRows"></tbody></table></div></div>
+    <div class="card ai-box"><div class="eyebrow">GRADE PREDICTOR</div><div class="grade-big" id="predictedGrade">—</div><p class="muted" style="font-size:12px;line-height:1.6">A simple estimate based on the average of the marks you entered. It is a guide, not a promise of a future result.</p><div class="field"><label for="targetGrade">Your target (%)</label><input id="targetGrade" type="number" min="0" max="100" value="85"></div><div id="gradeAdvice" style="font-size:12px;line-height:1.6;color:#c7d7e8"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-ai">
+  <div class="section-head"><div><h2>AI Study Buddy</h2><p>Ask for help planning, revising or understanding your study work.</p></div><span class="ai-badge">INPUT-RESPONSIVE HELPER</span></div>
+  <div class="grid two-col">
+    <div class="card ai-box"><h2>✳ Study buddy chat</h2><p class="muted" style="font-size:12px">Try: “What should I study next?”, “Make a plan for science”, or “Explain photosynthesis”.</p><div class="chat-log" id="chatLog"><div class="bubble bot">Hi! I can help you organise your next steps, make a revision plan, explain a topic, or turn your notes into practice questions. What are you working on?</div></div><form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="Type your question…" autocomplete="off" required><button class="btn">Send</button></form><div class="notice">AI-style support in this demo uses transparent rules and your saved study data. It is not a live external AI model. Always check learning answers with trusted class materials because AI tools can make mistakes.</div></div>
+    <div class="card"><h2>Quick AI tools</h2><p class="muted" style="font-size:12px">These tools respond to the material and information you enter.</p><div class="field" style="margin-top:18px"><label for="aiNotes">Paste or select your study notes</label><textarea id="aiNotes" placeholder="Paste notes here, or choose a saved note below…"></textarea></div><div class="field"><label for="noteSelect">Use a saved note</label><select id="noteSelect"><option value="">Choose a note</option></select></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="summariseBtn">Summarise notes</button><button class="btn secondary small" id="aiQuizBtn">Make quiz</button><button class="btn secondary small" id="planBtn">Build study plan</button></div><div id="aiOutput" style="margin-top:15px;font-size:13px;line-height:1.7;color:#d5e3f3"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-focus">
+  <div class="section-head"><div><h2>Focus Mode</h2><p>Work in a calm session and log your actual study time.</p></div><span class="tag">TIME TRACKING</span></div>
+  <div class="grid two-col">
+    <div class="card" style="text-align:center"><div class="eyebrow">FOCUS SESSION</div><div class="focus-ring"><div class="focus-inner"><div class="focus-label" id="focusState">READY WHEN YOU ARE</div><div class="focus-clock" id="clock">25:00</div><div class="muted" style="font-size:11px">Minutes:seconds</div></div></div><div class="focus-actions"><button class="btn" id="startFocus">Start focus</button><button class="btn secondary" id="pauseFocus">Pause</button><button class="btn ghost" id="resetFocus">Reset</button></div><div class="field" style="max-width:260px;margin:18px auto 0;text-align:left"><label for="focusSubject">Studying</label><select id="focusSubject"></select></div></div>
+    <div class="card"><h2>Session settings</h2><p class="muted" style="font-size:12px">Choose a session length that works for you.</p><div class="field" style="margin-top:20px"><label for="focusLength">Focus duration</label><select id="focusLength"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="40">40 minutes</option><option value="50">50 minutes</option></select></div><div class="notice">When you finish a session, your study time is added to Progress. Use the timer while you are genuinely studying; paused time is not counted.</div><h2 style="margin-top:24px">Your focus record</h2><div class="stat-value green" id="focusTotal">0 min</div><div class="muted" style="font-size:12px">Total time logged so far</div></div>
+  </div>
+</section>
+
+<section class="view" id="view-judges">
+  <div class="section-head"><div><h2>Judge’s Guide</h2><p>A quick, self-guided tour for online review. No live presentation needed.</p></div><span class="tag">START HERE</span></div>
+  <div class="guide-banner"><strong style="color:#d9ffc1">Welcome to STUDYX.</strong> This page explains what to click, what each level demonstrates, and exactly how AI was used. The workspace opens with fictional sample data so the main features can be explored immediately.</div>
+  <div class="judge-grid">
+    <div class="judge-step"><div class="num">01 / EXPLORE</div><h3>Check the core workspace</h3><p>Open My Subjects, My Work and My Learning. Add a subject, create a task, save a note, flip a flashcard and generate a quiz.</p></div>
+    <div class="judge-step"><div class="num">02 / TEST THE LOGIC</div><h3>Try the study helper</h3><p>Open AI Study Buddy. Ask what to study next, request a plan, or paste notes into the summary and quiz tools. The responses use the information you enter.</p></div>
+    <div class="judge-step"><div class="num">03 / SEE THE EXTENSIONS</div><h3>Review progress & access</h3><p>Complete a task, log a Focus Mode session, then open My Progress. Try the grade tracker, large text, high contrast and teacher/parent preview.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><div class="section-head"><div><h2>What is included?</h2><p>Mapped to the three levels in the GlenTech Summit I AI Hackathon guide.</p></div></div>
+    <div class="grid settings-grid">
+      <div class="credit-item"><strong><span style="color:#baff91">LEVEL 1 · REQUIRED</span></strong><span>My Subjects · My Work · My Learning · an input-responsive study helper · clear navigation and instructions.</span></div>
+      <div class="credit-item"><strong><span style="color:#9ed0ff">LEVEL 2 · GOOD</span></strong><span>Browser-based saved data · personal subjects and dates · progress view · study charts · grade tracker and simple estimate.</span></div>
+      <div class="credit-item"><strong><span style="color:#e2bdff">LEVEL 3 · STRETCH</span></strong><span>Student/teacher/parent preview · study and task charts · accessibility settings · several study-support tools working together.</span></div>
+      <div class="credit-item"><strong>Extra modes</strong><span>Harder quiz mode and Focus Mode study-time logging are represented as extra study features where available in this demo.</span></div>
+    </div>
+  </div>
+  <div class="disclosure">
+    <h3>AI use & contribution disclosure</h3>
+    <p><strong>AI assistance was used throughout the creation of this prototype, not just for one isolated feature.</strong> ChatGPT was used to help generate and refine the HTML, CSS and JavaScript; shape the page layout and visual design; create sample study data and example text; and develop the study-helper logic and interactions. This is the honest scope of the assistance.</p>
+    <p>The project owner selected the study-space idea, provided the hackathon requirements, requested revisions and is responsible for reviewing, testing and understanding the submitted work. Do not describe AI-generated code as independently written. Before submission, the owner should personally test the features and be ready to explain the parts they understand.</p>
+    <p><strong>Important technical limitation:</strong> the “AI Study Buddy” in this downloadable demo is a local, rule-based helper. It is not connected to a live AI model or external API. It responds using entered text and saved study data; its quiz and summary tools use simple text-processing rules. This limitation is stated inside the app as well.</p>
+    <p><strong>AI can make mistakes.</strong> Check study explanations, summaries and generated questions against trusted class materials.</p>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>Credits & tools</h2><p>Third-party resources and what they are used for.</p></div></div>
+    <div class="credit-list">
+      <div class="credit-item"><strong>OpenAI ChatGPT</strong><span>AI assistance for code generation and refinement, layout/design iteration, sample content and rule-based helper logic.</span></div>
+      <div class="credit-item"><strong>Google Fonts</strong><span>DM Sans and Space Grotesk typefaces, loaded from Google Fonts. Font credit: Google Fonts.</span></div>
+      <div class="credit-item"><strong>HTML, CSS & JavaScript</strong><span>Core web technologies used to build the single-page interactive application. No external JavaScript framework is required.</span></div>
+      <div class="credit-item"><strong>Images, icons & audio</strong><span>No external images, icon packs or audio files are used in this prototype. Interface symbols are text characters/emoji.</span></div>
+    </div>
+  </div>
+  <p class="judge-note">Privacy note: this demo uses fictional sample data and browser local storage. It does not provide real user accounts, cloud sync or secure teacher/parent permissions. Submission instructions may be updated separately by the organisers.</p>
+  <div class="hero-actions"><button class="btn" data-go="dashboard">Back to overview</button><button class="btn secondary" data-go="ai">Try the study helper →</button></div>
+</section>
+
+
+<section class="view" id="view-team">
+  <div class="section-head">
+    <div><h2>Team & Credits</h2><p>Who worked on STUDYX, what tools helped, and how the project matches the judging guide.</p></div>
+    <span class="tag">GRADE 6 · TWO-MEMBER TEAM</span>
+  </div>
+  <div class="guide-banner">
+    <strong style="color:#d9ffc1">STUDYX · Your Smart Study Space</strong>
+    <p style="margin:8px 0 0">Created by <strong>Arjon Saha</strong> and <strong>Abdullah Al Din Ismam</strong>, Grade 6.</p>
+  </div>
+  <div class="grid settings-grid" style="margin-bottom:16px">
+    <div class="card">
+      <div class="num">TEAM MEMBER 01 · 50%</div>
+      <h3>Arjon Saha</h3>
+      <p class="muted">Grade 6</p>
+      <ul class="feature-list">
+        <li>Helped shape the STUDYX idea and identify the student problem it should solve.</li>
+        <li>Planned and reviewed the main workspace structure and navigation.</li>
+        <li>Focused on the My Subjects, My Work and My Learning experience.</li>
+        <li>Reviewed the interface and tested the main student workflow.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="num">TEAM MEMBER 02 · 50%</div>
+      <h3>Abdullah Al Din Ismam</h3>
+      <p class="muted">Grade 6</p>
+      <ul class="feature-list">
+        <li>Helped shape the feature plan and how the study space supports students.</li>
+        <li>Focused on the My Progress, Grade Tracker and Focus Mode experience.</li>
+        <li>Helped review sample content, the judge walkthrough and project instructions.</li>
+        <li>Reviewed the interface and tested the extended features.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="section-head"><div><h2>How we worked together</h2><p>Equal team contribution, with AI assistance openly credited.</p></div><span class="tag">50% / 50%</span></div>
+    <p>Both team members contributed equally to planning, feature decisions, reviewing and testing the project. The areas above show each member’s main focus; they are not a claim that either member independently wrote all the code for those features.</p>
+    <p><strong>AI assistance:</strong> ChatGPT assisted with generating and refining the HTML, CSS and JavaScript, improving the layout, and developing sample content and helper logic. The team must review the code, test the features and be able to explain the parts it submits.</p>
+    <p><strong>Technical honesty:</strong> the Study Buddy is a local, rule-based helper. It is not connected to a live AI model or external AI API.</p>
+  </div>
+    <div class="card">
+    <h3>Tools and third-party credits</h3>
+    <div class="credit-list">
+      <div class="credit-item"><strong>OpenAI ChatGPT</strong><span>AI assistance for code generation/refinement, design iteration, sample content and helper logic.</span></div>
+      <div class="credit-item"><strong>Google Fonts</strong><span>DM Sans and Space Grotesk typefaces.</span></div>
+      <div class="credit-item"><strong>HTML, CSS & JavaScript</strong><span>Core technologies used to build the website.</span></div>
+    </div>
+  </div>
+  <p class="judge-note">Team contribution note: the 50/50 split above is a suggested description based on the areas listed. Before submitting, both members should confirm that it accurately reflects the work they actually did and edit any bullet that does not.</p>
+  <div class="hero-actions"><button class="btn" data-go="judges">Back to Judge’s Guide</button><button class="btn secondary" data-go="dashboard">Back to overview</button></div>
+</section>
+
+<section class="view" id="view-settings">
+  <div class="section-head"><div><h2>Settings & Access</h2><p>Personalise your study space and explore different access views.</p></div></div>
+  <div class="grid settings-grid">
+    <div class="card"><h2>Accessibility</h2><div class="switch-row"><span>Large text</span><input type="checkbox" id="largeText"></div><div class="switch-row"><span>High contrast</span><input type="checkbox" id="highContrast"></div><div class="switch-row"><span>Reduce motion</span><input type="checkbox" id="reduceMotion"></div><p class="muted" style="font-size:11px">These options change the interface to make it more comfortable to use.</p></div>
+    <div class="card"><h2>Profile & sample data</h2><p class="muted" style="font-size:12px;line-height:1.6">This project uses a fictional sample profile. No real names, passwords or photos are needed.</p><div class="field"><label for="displayName">Display name (sample only)</label><input id="displayName" maxlength="24" value="Learner"></div><div class="field"><label for="gradeLevel">Grade level</label><select id="gradeLevel"><option>Grade 5</option><option selected>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Other</option></select></div><button class="btn small" id="saveProfile">Save profile</button></div>
+    <div class="card"><h2>Teacher / parent preview</h2><p class="muted" style="font-size:12px;line-height:1.6">Use the view selector at the top to preview a simple progress overview. This demo does not create real accounts or transmit student information.</p><button class="btn secondary small" id="teacherPreview">Open teacher view</button></div>
+    <div class="card"><h2>Data controls</h2><p class="muted" style="font-size:12px;line-height:1.6">Your subjects, tasks, notes and scores are stored in this browser using local storage.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" id="exportData">Export my data</button><button class="btn danger small" id="resetData">Reset demo data</button></div></div>
+  </div>
+  <div class="footer-note">STUDYX is a demonstration project. It uses sample data only. Any third-party assets or libraries used in a submitted version should be credited. See Judge’s Guide for the full AI-use disclosure, credits and demo limitations.</div>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add item</h2><button class="modal-close" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast">Saved</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const seed={
+ subjects:[{id:'s1',name:'Mathematics',icon:'∑',color:'#8cf06b',goal:'Practise problem solving'},{id:'s2',name:'Science',icon:'⚗',color:'#80b9ff',goal:'Understand key concepts'},{id:'s3',name:'English',icon:'✎',color:'#ffd479',goal:'Read and write clearly'},{id:'s4',name:'Computer Science',icon:'⌘',color:'#d4a4ff',goal:'Build digital skills'}],
+ tasks:[{id:'t1',title:'Revise fractions',subject:'Mathematics',due:today(),type:'Homework',done:false},{id:'t2',title:'Read the energy chapter',subject:'Science',due:today(),type:'Revision',done:false},{id:'t3',title:'Write a short book review',subject:'English',due:today(),type:'Homework',done:true}],
+ notes:[{id:'n1',title:'Photosynthesis',subject:'Science',body:'Photosynthesis is the process by which green plants make their own food. Plants use sunlight, water and carbon dioxide to produce glucose and oxygen. Chlorophyll in the leaves absorbs light energy.'},{id:'n2',title:'Fractions',subject:'Mathematics',body:'A fraction represents part of a whole. The numerator is the top number and the denominator is the bottom number. Equivalent fractions have the same value. To add fractions with different denominators, first find a common denominator.'}],
+ grades:[{id:'g1',subject:'Mathematics',assessment:'Class test',score:82},{id:'g2',subject:'Science',assessment:'Unit test',score:88},{id:'g3',subject:'English',assessment:'Writing task',score:79}],
+ sessions:[],quizScores:[],profile:{name:'Learner',grade:'Grade 6'},settings:{large:false,contrast:false,motion:false}
+};
+let data;
+try{data=JSON.parse(localStorage.getItem('studyx-data'))||structuredClone(seed)}catch(e){data=structuredClone(seed)}
+function save(){localStorage.setItem('studyx-data',JSON.stringify(data));$('#saveStatus').textContent='Saved just now';renderAll()}
+function toast(msg='Saved'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function subjectNames(){return data.subjects.map(s=>s.name)}
+function tasksFor(name){return data.tasks.filter(t=>t.subject===name)}
+function pctDone(name){let a=tasksFor(name);return a.length?Math.round(a.filter(t=>t.done).length/a.length*100):0}
+function avgGrade(){return data.grades.length?Math.round(data.grades.reduce((a,g)=>a+Number(g.score),0)/data.grades.length):null}
+const titles={dashboard:['Overview','A clear plan makes a better study day.'],subjects:['My Subjects','Build a space for every subject you are learning.'],work:['My Work','Keep homework, tests and deadlines together.'],learning:['My Learning','Turn your notes into active revision.'],progress:['My Progress','Small steps add up. See your learning habits.'],grades:['Grade Tracker','Understand your current marks and set a goal.'],ai:['AI Study Buddy','A helpful study companion that responds to your input.'],focus:['Focus Mode','Give one task your full attention.'],settings:['Settings & Access','Make your study space work better for you.'],judges:['Judge’s Guide','A self-guided walkthrough, transparent AI disclosure and credits.']};
+function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('#pageTitle').textContent=titles[view][0];$('#pageSub').textContent=titles[view][1];$('#sidebar').classList.remove('open');if(view==='progress')drawCharts();if(view==='grades')renderGrades()}
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#dateLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+function renderSubjects(){
+ const card=s=>`<div class="card subject-card" data-subject="${esc(s.name)}"><div class="subject-top"><div class="subject-icon">${esc(s.icon)}</div><span class="tag">${tasksFor(s.name).length} tasks</span></div><h3>${esc(s.name)}</h3><p>${esc(s.goal||'Keep learning every day')}</p><div class="progress"><span style="width:${pctDone(s.name)}%"></span></div><div class="tiny-row"><span>Work completed</span><strong>${pctDone(s.name)}%</strong></div></div>`;
+ $('#subjectGrid').innerHTML=data.subjects.length?data.subjects.map(card).join(''):'<div class="empty">No subjects yet. Add your first subject to get started.</div>';
+ $('#dashSubjects').innerHTML=data.subjects.slice(0,3).map(card).join('')||'<div class="empty">Add a subject to begin.</div>';
+ $$('[data-subject]').forEach(el=>el.onclick=()=>{let name=el.dataset.subject;$('#taskSubjectFilter').value=name;go('work')});
+ ['#taskSubjectFilter','#focusSubject'].forEach(sel=>{let el=$(sel),val=el.value;el.innerHTML=(sel.includes('task')?'<option value="all">All subjects</option>':'')+data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('');if([...el.options].some(o=>o.value===val))el.value=val});
+}
+function taskMarkup(t){let late=t.due&&t.due<today()&&!t.done;return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''} aria-label="Mark ${esc(t.title)} complete"><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(t.subject)} · ${esc(t.type)} · Due ${esc(t.due||'No date')}</div></div><span class="tag ${late?'overdue':(!t.done&&t.due===today()?'soon':'')}">${t.done?'Done':late?'Overdue':t.due===today()?'Today':'Upcoming'}</span><button class="btn ghost small" data-delete-task="${t.id}" aria-label="Delete task">×</button></div>`}
+function renderTasks(){
+ let q=($('#taskSearch')?.value||'').toLowerCase(),f=$('#taskFilter')?.value||'all',sub=$('#taskSubjectFilter')?.value||'all';
+ let arr=data.tasks.filter(t=>(f==='all'||(f==='done'?t.done:!t.done))&&(sub==='all'||t.subject===sub)&&(`${t.title} ${t.subject} ${t.type}`).toLowerCase().includes(q)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+ $('#taskList').innerHTML=arr.map(taskMarkup).join('')||'<div class="empty">No tasks match this view. Add a task or change your filters.</div>';
+ let next=data.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,4);
+ $('#upNext').innerHTML=next.map(t=>`<div class="task"><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(t.subject)} · ${esc(t.due||'No date')}</div></div><span class="tag ${t.due<today()?'overdue':t.due===today()?'soon':''}">${t.due===today()?'Today':t.due||'No date'}</span></div>`).join('')||'<div class="empty">Nothing waiting. Nice work!</div>';
+ $$('[data-task]').forEach(el=>el.onchange=()=>{let t=data.tasks.find(x=>x.id===el.dataset.task);if(t){t.done=el.checked;logActivity(t.done?'Completed a task':'Reopened a task',t.title);save()}});
+ $$('[data-delete-task]').forEach(el=>el.onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==el.dataset.deleteTask);save();toast('Task removed')});
+}
+function renderNotes(){
+ $('#notesGrid').innerHTML=data.notes.map(n=>`<div class="card note-card"><div class="tiny-row"><span class="tag">${esc(n.subject)}</span><button class="btn ghost small" data-del-note="${n.id}">Delete</button></div><h3 style="margin-top:13px">${esc(n.title)}</h3><p>${esc(n.body.slice(0,240))}${n.body.length>240?'…':''}</p><button class="btn secondary small" data-use-note="${n.id}">Use with study buddy →</button></div>`).join('')||'<div class="empty">No notes yet. Add learning material to build your revision library.</div>';
+ $$('[data-del-note]').forEach(b=>b.onclick=()=>{data.notes=data.notes.filter(n=>n.id!==b.dataset.delNote);save()});
+ $$('[data-use-note]').forEach(b=>b.onclick=()=>{$('#noteSelect').value=b.dataset.useNote;$('#aiNotes').value=data.notes.find(n=>n.id===b.dataset.useNote)?.body||'';go('ai')});
+ $('#noteSelect').innerHTML='<option value="">Choose a note</option>'+data.notes.map(n=>`<option value="${n.id}">${esc(n.title)} — ${esc(n.subject)}</option>`).join('');
+}
+let flashIndex=0,flashBack=false;
+function flashcards(){let cards=[];data.notes.forEach(n=>{let sentences=n.body.split(/[.!?]\s+/).filter(s=>s.trim().length>25);sentences.forEach(s=>{let words=s.split(/\s+/);cards.push({q:`Explain this idea from ${n.title}`,a:s})})});if(!cards.length){$('#flashArea').innerHTML='<div class="empty">Add a note to create flashcards from its key ideas.</div>';$('#flashCount').textContent='';return}flashIndex=(flashIndex+cards.length)%cards.length;let c=cards[flashIndex%cards.length];$('#flashArea').innerHTML=`<div class="flashcard" id="flipCard"><div><div class="hint">${flashBack?'ANSWER':'QUESTION'} · TAP TO FLIP</div><div class="face">${esc(flashBack?c.a:c.q)}</div></div></div>`;$('#flipCard').onclick=()=>{flashBack=!flashBack;flashcards()};$('#flashCount').textContent=`Card ${(flashIndex%cards.length)+1} of ${cards.length}`}
+$('#prevFlash').onclick=()=>{flashIndex=Math.max(0,flashIndex-1);flashBack=false;flashcards()};$('#nextFlash').onclick=()=>{flashIndex++;flashBack=false;flashcards()};
+let currentQuiz=[],quizIndex=0,quizScore=0;
+function makeQuestions(text){let s=text.split(/[.!?]\s+/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>=7);return s.slice(0,5).map((sentence,i)=>{let words=sentence.replace(/[,:;]/g,'').split(/\s+/),key=words.find(w=>w.length>6)||words[Math.min(3,words.length-1)];let answer=key.replace(/[^\w-]/g,'');let blank=sentence.replace(new RegExp(answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');let distract=[...new Set(words.filter(w=>w.length>4&&w.toLowerCase()!==answer.toLowerCase()))].slice(0,3);while(distract.length<3)distract.push(['energy','process','system'][distract.length]);let opts=[answer,...distract].sort(()=>Math.random()-.5);return {q:`Complete the statement: ${blank}`,answer,opts}})}
+function startQuiz(text){currentQuiz=makeQuestions(text);quizIndex=0;quizScore=0;renderQuiz()}
+function renderQuiz(){if(!currentQuiz.length){$('#quizArea').innerHTML='<div class="empty">Add a note with a few complete sentences to generate a quiz.</div>';return}if(quizIndex>=currentQuiz.length){let score=Math.round(quizScore/currentQuiz.length*100);data.quizScores.push({score,date:today()});save();$('#quizArea').innerHTML=`<div class="notice">Quiz complete! Your score: <strong>${score}%</strong> (${quizScore}/${currentQuiz.length}). Review your notes and try again later.</div>`;return}let q=currentQuiz[quizIndex];$('#quizArea').innerHTML=`<div class="tiny-row"><span>QUESTION ${quizIndex+1} OF ${currentQuiz.length}</span><span>${quizScore} correct so far</span></div><h3 style="font:600 16px 'Space Grotesk';line-height:1.5">${esc(q.q)}</h3><div>${q.opts.map(o=>`<button class="quiz-option" data-answer="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="quizFeedback" class="muted" style="font-size:12px;margin-top:8px"></div>`;
+ $$('[data-answer]').forEach(b=>b.onclick=()=>{if($('#quizFeedback').dataset.done)return;let ok=b.dataset.answer.toLowerCase()===q.answer.toLowerCase();if(ok)quizScore++;b.classList.add(ok?'correct':'wrong');$('#quizFeedback').dataset.done='1';$('#quizFeedback').textContent=ok?'Correct!':`Not quite. The answer is ${q.answer}.`;let next=document.createElement('button');next.className='btn small';next.style.marginTop='12px';next.textContent=quizIndex===currentQuiz.length-1?'See results':'Next question';next.onclick=()=>{quizIndex++;renderQuiz()};$('#quizArea').append(next)})}
+$('#makeQuiz').onclick=()=>{let text=data.notes.map(n=>n.body).join(' ');startQuiz(text)};$('#aiQuizBtn').onclick=()=>startQuiz($('#aiNotes').value||data.notes.map(n=>n.body).join(' '));
+function renderGrades(){
+ $('#gradeRows').innerHTML=data.grades.map(g=>`<tr><td>${esc(g.subject)}</td><td>${esc(g.assessment)}</td><td><strong>${Number(g.score)}%</strong></td><td><button class="btn ghost small" data-del-grade="${g.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No grades entered yet.</td></tr>';
+ $$('[data-del-grade]').forEach(b=>b.onclick=()=>{data.grades=data.grades.filter(g=>g.id!==b.dataset.delGrade);save()});
+ let avg=avgGrade(),target=Number($('#targetGrade').value||85);$('#predictedGrade').textContent=avg===null?'Add grades':avg+'%';$('#gradeAdvice').textContent=avg===null?'Add an assessment score to see your estimate.':avg>=target?`Your current average is at or above your ${target}% target. Keep practising consistently.`:`Your current average is ${avg}%. Your target is ${target}%. Focus on the topics where you lose the most marks, and ask your teacher for feedback.`;
+}
+$('#targetGrade').oninput=renderGrades;
+function drawCharts(){drawBar($('#studyChart'),data.sessions.slice(-7).map(s=>({label:new Date(s.date).toLocaleDateString(undefined,{weekday:'short'}),value:s.minutes})), 'minutes');let done=data.tasks.filter(t=>t.done).length,todo=data.tasks.length-done;drawDonut($('#taskChart'),done,todo)}
+function drawBar(canvas,items){let ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let max=Math.max(10,...items.map(x=>x.value)),pad=28,bw=Math.min(34,(w-pad*2)/Math.max(items.length,1)*.5),gap=(w-pad*2)/Math.max(items.length,1);ctx.font='10px DM Sans';items.forEach((x,i)=>{let x0=pad+i*gap+(gap-bw)/2,bar=(h-55)*x.value/max;ctx.fillStyle='#263b50';ctx.fillRect(x0,15,bw,h-55);ctx.fillStyle='#8cf06b';ctx.fillRect(x0,h-40-bar,bw,bar);ctx.fillStyle='#9aabc3';ctx.textAlign='center';ctx.fillText(x.label,x0+bw/2,h-18);ctx.fillStyle='#eaf4ff';ctx.fillText(x.value,x0+bw/2,h-45-bar)})}
+function drawDonut(canvas,a,b){let ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);let x=w/2,y=h/2,r=Math.min(w,h)*.34,total=a+b||1;ctx.lineWidth=18;ctx.strokeStyle='#2a3b51';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#8cf06b';ctx.beginPath();ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*a/total);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#edf4ff';ctx.font='700 25px Space Grotesk';ctx.fillText(Math.round(a/total*100)+'%',x,y+5);ctx.fillStyle='#9aabc3';ctx.font='11px DM Sans';ctx.fillText('completed',x,y+23)}
+let activities=[];function logActivity(title,detail){activities.unshift({title,detail,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});activities=activities.slice(0,5)}
+function renderAll(){
+ renderSubjects();renderTasks();renderNotes();flashcards();renderGrades();
+ let done=data.tasks.filter(t=>t.done).length,todo=data.tasks.length-done,mins=data.sessions.reduce((a,s)=>a+s.minutes,0);
+ $('#statDone').textContent=done;$('#statTodo').textContent=todo;$('#statTime').textContent=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m';$('#statGrade').textContent=avgGrade()===null?'—':avgGrade()+'%';$('#statTaskNote').textContent=data.tasks.length?`${Math.round(done/data.tasks.length*100)}% of your tasks completed`:'Add your first task';
+ $('#completionRate').textContent=data.tasks.length?Math.round(done/data.tasks.length*100)+'%':'0%';$('#focusSessions').textContent=data.sessions.length;$('#quizAverage').textContent=data.quizScores.length?Math.round(data.quizScores.reduce((a,q)=>a+q.score,0)/data.quizScores.length)+'%':'—';$('#studyMinutes').textContent=mins;$('#focusTotal').textContent=mins+' min';$('#chartDone').textContent=done;$('#chartTodo').textContent=todo;
+ $('#subjectProgress').innerHTML=data.subjects.map(s=>`<div style="margin-bottom:14px"><div class="tiny-row"><strong style="color:var(--text)">${esc(s.name)}</strong><span>${pctDone(s.name)}%</span></div><div class="progress"><span style="width:${pctDone(s.name)}%"></span></div></div>`).join('')||'<div class="empty">Add subjects to track progress.</div>';
+ $('#activityList').innerHTML=activities.map(a=>`<div class="activity-row"><div class="activity-icon">✓</div><div><strong>${esc(a.title)}</strong>${esc(a.detail)} · ${a.time}</div></div>`).join('')||'<div class="muted" style="font-size:12px">Your recent actions will appear here.</div>';
+ let next=data.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))[0];$('#dailyTip').textContent=next?`Your next open task is “${next.title}” for ${next.subject}. Try a ${$('#focusLength').value}-minute focus session, then tick it off when you finish.`:'You have no unfinished tasks. Add your next assignment or use the learning area for a quick revision session.';
+ $('#focusSubject').innerHTML=data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ $('#displayName').value=data.profile?.name||'Learner';$('#gradeLevel').value=data.profile?.grade||'Grade 6';
+ $('#largeText').checked=!!data.settings.large;$('#highContrast').checked=!!data.settings.contrast;$('#reduceMotion').checked=!!data.settings.motion;applySettings();
+}
+function openModal(title,body,submit){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalBackdrop').classList.add('open');$('#modalForm')?.addEventListener('submit',e=>{e.preventDefault();submit(new FormData(e.target));$('#modalBackdrop').classList.remove('open')})}
+function subjectOptions(){return data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}
+$('#modalClose').onclick=()=>$('#modalBackdrop').classList.remove('open');$('#modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')$('#modalBackdrop').classList.remove('open')};
+function addSubject(){openModal('Add a subject',`<form id="modalForm"><div class="field"><label>Subject name</label><input name="name" required maxlength="35" placeholder="e.g. Geography"></div><div class="form-row"><div class="field"><label>Icon (emoji or symbol)</label><input name="icon" maxlength="4" value="✦"></div><div class="field"><label>Learning goal</label><input name="goal" placeholder="What do you want to learn?"></div></div><button class="btn">Add subject</button></form>`,f=>{data.subjects.push({id:uid(),name:f.get('name').trim(),icon:f.get('icon')||'✦',goal:f.get('goal')||'Keep learning'});logActivity('Added a subject',f.get('name'));save();toast('Subject added')})}
+function addTask(){openModal('Add a task',`<form id="modalForm"><div class="field"><label>Task title</label><input name="title" required maxlength="90" placeholder="What do you need to do?"></div><div class="form-row"><div class="field"><label>Subject</label><select name="subject">${subjectOptions()}</select></div><div class="field"><label>Task type</label><select name="type"><option>Homework</option><option>Test</option><option>Revision</option><option>Project</option></select></div></div><div class="field"><label>Due date</label><input type="date" name="due" value="${today()}"></div><button class="btn">Save task</button></form>`,f=>{data.tasks.push({id:uid(),title:f.get('title').trim(),subject:f.get('subject'),type:f.get('type'),due:f.get('due'),done:false});logActivity('Added a task',f.get('title'));save();toast('Task added')})}
+function addNote(){openModal('Add learning material',`<form id="modalForm"><div class="field"><label>Title</label><input name="title" required placeholder="e.g. The water cycle"></div><div class="field"><label>Subject</label><select name="subject">${subjectOptions()}</select></div><div class="field"><label>Notes / key ideas</label><textarea name="body" required placeholder="Write a few complete sentences so you can make flashcards and quizzes…"></textarea></div><button class="btn">Save learning material</button></form>`,f=>{data.notes.push({id:uid(),title:f.get('title'),subject:f.get('subject'),body:f.get('body')});logActivity('Saved learning material',f.get('title'));save();toast('Notes saved')})}
+function addGrade(){openModal('Add a grade',`<form id="modalForm"><div class="field"><label>Subject</label><select name="subject">${subjectOptions()}</select></div><div class="field"><label>Assessment name</label><input name="assessment" required placeholder="e.g. Midterm exam"></div><div class="field"><label>Score (%)</label><input name="score" type="number" min="0" max="100" required placeholder="0–100"></div><button class="btn">Save grade</button></form>`,f=>{data.grades.push({id:uid(),subject:f.get('subject'),assessment:f.get('assessment'),score:Number(f.get('score'))});save();toast('Grade saved')})}
+$('#addSubjectBtn').onclick=addSubject;$('#addTaskBtn').onclick=addTask;$('#quickAdd').onclick=addTask;$('#addNoteBtn').onclick=addNote;$('#addGradeBtn').onclick=addGrade;
+['#taskSearch','#taskFilter','#taskSubjectFilter'].forEach(s=>$(s).addEventListener(s==='#taskSearch'?'input':'change',renderTasks));
+function aiReply(input){let q=input.toLowerCase(),unfinished=data.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')),subject=data.subjects.find(s=>q.includes(s.name.toLowerCase())),note=data.notes.find(n=>q.includes(n.title.toLowerCase())||q.includes(n.subject.toLowerCase()));
+ if(/next|start|what.*study|priorit/.test(q)){if(!unfinished.length)return 'You have no unfinished tasks. Choose one subject and revise a note for 15 minutes, or add a task for your next assignment.';let t=unfinished[0];return `Start with “${t.title}” in ${t.subject}. Its due date is ${t.due||'not set'}. Break it into a small first step, work for 15–25 minutes, then mark it complete when you are done.`}
+ if(/plan|schedule|timetable/.test(q)){let list=unfinished.slice(0,4);return list.length?'Here is a simple plan based on your open tasks:\n'+list.map((t,i)=>`${i+1}. ${t.subject}: ${t.title} — try 20 minutes${t.due?' (due '+t.due+')':''}`).join('\n')+'\nTake a short break between subjects and adjust the times to fit your day.':'You have no open tasks. Add your homework or choose a saved note to revise.'}
+ if(/explain|what is|meaning|how does/.test(q)){if(note)return `From your saved material “${note.title}”:\n${note.body}\n\nTry explaining this idea in your own words. Check it against your textbook or teacher’s notes.`;return `I can help you break a topic into simpler parts. Tell me the exact topic and include any class notes you have. I do not have a live knowledge connection in this demo, so check explanations against trusted class materials.`}
+ if(/quiz|question|test me/.test(q)){let txt=note?.body||data.notes.map(n=>n.body).join(' ');return makeQuestions(txt).length?`I found study material to quiz you on. Open My Learning and choose “Generate quiz” to answer questions based on your notes.`:'Add a few complete sentences to My Learning first. Then I can turn the text into practice questions.'}
+ if(/grade|mark|score/.test(q)){return avgGrade()===null?'You have not entered any grades yet. Open Grade Tracker to add your marks.':`Your current average from ${data.grades.length} recorded assessment(s) is ${avgGrade()}%. This is a simple average, not an official predicted result.`}
+ if(subject)return `${subject.name} goal: ${subject.goal||'Keep learning'}. You have ${tasksFor(subject.name).filter(t=>!t.done).length} unfinished task(s) and ${data.notes.filter(n=>n.subject===subject.name).length} saved note(s) for this subject. Pick one task and one note to make a focused study session.`;
+ if(note)return `Here are your notes for ${note.title}:\n${note.body}\n\nWould you like to summarise them or generate a quiz in the My Learning section?`;
+ return `I understood your message: “${input}”. I can help with your next task, a revision plan, your subjects, saved notes, quizzes or your grade tracker. Add more detail or try one of those requests.`;
+}
+function addBubble(text,type){let d=document.createElement('div');d.className='bubble '+type;d.textContent=text;$('#chatLog').append(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
+$('#chatForm').onsubmit=e=>{e.preventDefault();let v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setTimeout(()=>addBubble(aiReply(v),'bot'),180)};
+function getAiText(){let v=$('#aiNotes').value.trim();return v||data.notes.map(n=>n.body).join('\n')}
+$('#noteSelect').onchange=()=>{let n=data.notes.find(n=>n.id===$('#noteSelect').value);if(n)$('#aiNotes').value=n.body};
+$('#summariseBtn').onclick=()=>{let t=getAiText(),sent=t.split(/[.!?]\s+/).filter(Boolean);let summary=sent.slice(0,Math.min(4,sent.length)).map(s=>'• '+s.trim()).join('\n');$('#aiOutput').textContent=summary?`Key points from your text:\n${summary}\n\nThis is an extractive summary. Check that it keeps the meaning of your original notes.`:'Add some notes first.'};
+$('#planBtn').onclick=()=>{$('#aiOutput').textContent=aiReply('make me a study plan')};
+$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#chatForm').requestSubmit()});
+let remaining=25*60,timer=null,lastTick=null;
+function showClock(){$('#clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function startTimer(){if(timer)return;lastTick=Date.now();$('#focusState').textContent='FOCUS IN PROGRESS';timer=setInterval(()=>{let now=Date.now(),elapsed=Math.floor((now-lastTick)/1000);if(elapsed>0){remaining=Math.max(0,remaining-elapsed);lastTick=now;showClock()}if(remaining<=0){finishSession()}},500)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function finishSession(){stopTimer();let mins=Number($('#focusLength').value);data.sessions.push({date:today(),minutes:mins,subject:$('#focusSubject').value||'General'});logActivity('Finished a focus session',mins+' minutes · '+($('#focusSubject').value||'General'));remaining=mins*60;$('#focusState').textContent='SESSION COMPLETE';save();showClock();toast('Focus session logged')}
+$('#startFocus').onclick=startTimer;$('#pauseFocus').onclick=()=>{stopTimer();$('#focusState').textContent='PAUSED'};$('#resetFocus').onclick=()=>{stopTimer();remaining=Number($('#focusLength').value)*60;$('#focusState').textContent='READY WHEN YOU ARE';showClock()};
+$('#focusLength').onchange=()=>{stopTimer();remaining=Number($('#focusLength').value)*60;$('#focusState').textContent='READY WHEN YOU ARE';showClock()};
+function applySettings(){document.body.classList.toggle('large-text',!!data.settings.large);document.body.classList.toggle('high-contrast',!!data.settings.contrast);document.body.style.scrollBehavior=data.settings.motion?'auto':'smooth'}
+$('#largeText').onchange=e=>{data.settings.large=e.target.checked;save()};$('#highContrast').onchange=e=>{data.settings.contrast=e.target.checked;save()};$('#reduceMotion').onchange=e=>{data.settings.motion=e.target.checked;save()};
+$('#saveProfile').onclick=()=>{data.profile={name:$('#displayName').value.trim()||'Learner',grade:$('#gradeLevel').value};$('#pageTitle').textContent=`Welcome, ${data.profile.name}.`;save();toast('Profile saved')};
+$('#roleSelect').onchange=e=>{let role=e.target.value; if(role==='student'){$('#pageSub').textContent=titles.dashboard[1];toast('Student view selected')}else{toast(`${role==='teacher'?'Teacher':'Parent'} preview selected`);go('progress');$('#pageSub').textContent=`${role==='teacher'?'Teacher':'Parent'} preview · sample progress only`}};
+$('#teacherPreview').onclick=()=>{$('#roleSelect').value='teacher';$('#roleSelect').dispatchEvent(new Event('change'))};
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studyx-my-study-data.json';a.click();URL.revokeObjectURL(a.href);toast('Data exported')};
+$('#resetData').onclick=()=>{if(confirm('Reset all STUDYX data to the original fictional sample? This cannot be undone.')){data=structuredClone(seed);activities=[];localStorage.setItem('studyx-data',JSON.stringify(data));renderAll();toast('Demo data reset')}};
+$('#taskSearch').value='';
+$('#roleSelect').value='student';
+renderAll();showClock();
+window.addEventListener('resize',()=>{if($('#view-progress').classList.contains('active'))drawCharts()});
+</script>
+</body>
+</html>
